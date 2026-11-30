@@ -3,6 +3,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 const mockConfig = (overrides: Record<string, unknown> = {}) => {
   vi.doMock('@vitus-labs/tools-core', () => ({
     TS_CONFIG: {},
+    // biome-ignore lint/correctness/noComponentHookFactories: VL_CONFIG is a mocked config factory, not a React component
     VL_CONFIG: () => ({
       merge: (base: Record<string, unknown>) => ({
         config: { ...base, ...overrides },

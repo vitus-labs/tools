@@ -164,7 +164,7 @@ const createDtsConfig = (typesFilePath: string, inputFile: string) => {
     plugins: [
       ...(dts({
         tsconfig: 'tsconfig.json',
-        emitDtsOnly: true,
+        dtsOnly: true,
         // Disable the plugin's internal fake-js sourcemap. The DTS output
         // also has `output.sourcemap: false` (declarations don't need
         // maps), but the plugin's fake-js transform emits a SOURCEMAP_BROKEN
