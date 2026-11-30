@@ -1,5 +1,12 @@
 # @vitus-labs/tools-nextjs
 
+## 2.9.1
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @vitus-labs/tools-core@2.9.1
+
 ## 2.9.0
 
 ### Patch Changes
