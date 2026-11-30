@@ -33,7 +33,7 @@
     "typecheck": "tsc --noEmit"
   },
   "devDependencies": {
-    "@types/node": "^26.6.4",
+    "@types/node": "^26.6.11",
     "@vitus-labs/tools-typescript": "workspace:*",
     "@vitus-labs/tools-vitest": "workspace:*",
     "typescript": "^7.0.2"
