@@ -1,6 +1,8 @@
 version: 2
 updates:
-  - package-ecosystem: npm
+  # The root is a Bun workspace (bun.lock). The npm_and_yarn ecosystem can't
+  # update bun.lock, so root update jobs failed until this used `bun`.
+  - package-ecosystem: bun
     directory: /
     schedule:
       interval: weekly
