@@ -31,14 +31,32 @@ The build tool reads your `package.json` to determine what output bundles to pro
 |---|---|---|
 | `exports.import` | ESM | universal |
 | `exports.require` | CJS | universal |
-| `main` | CJS or ESM | universal |
+| `exports.node` | ESM | node |
+| `exports.default` (only when there is no `import`) | ESM | universal |
+| `main` | CJS (ESM when `"type": "module"`) | universal |
 | `module` | ESM | universal |
 | `browser` | same as source | browser |
 | `react-native` | ESM | native |
 | `umd:main` | UMD | — |
 | `unpkg` | UMD (minified) | — |
 
-TypeScript declarations are generated automatically when `exports.types` (or `types`/`typings`) is set.
+`exports` is only read when the package has `"type": "module"`; otherwise only the top-level fields (`main`, `module`, …) produce bundles.
+
+#### Subpath exports
+
+`exports` may use subpath keys. Each subpath is built from a source entry found by convention — `"."` → `src/index.*`, `"./devtools"` → `src/devtools` — and its conditions (`import`, `require`, `node`, `default`, including nested `{ types, default }` objects) map to bundles as in the table above. A plain string value is built as ESM only if it ends in `.js`/`.mjs` (passthroughs like `"./package.json"` are skipped), and wildcard subpaths (`"./features/*"`) are skipped with a warning.
+
+```json
+{
+  "type": "module",
+  "exports": {
+    ".": { "types": "./lib/index.d.ts", "import": "./lib/index.js" },
+    "./devtools": { "types": "./lib/devtools.d.ts", "import": "./lib/devtools.js" }
+  }
+}
+```
+
+TypeScript declarations are generated automatically when `exports.types` (or `types`/`typings`) is set — and, with subpath exports, for every subpath that has a `types` condition (top-level or nested under `import`).
 
 ### Platform globals
 
@@ -75,13 +93,27 @@ export default {
     typescript: true,
     replaceGlobals: true,
     external: ['react/jsx-runtime'],
+    sourcemap: true,
+    filesize: true,
+    visualise: {
+      template: 'network',
+      gzipSize: true,
+      outputDir: 'analysis',
+    },
     globals: {
-      react: 'React',
-      'react-dom': 'ReactDOM',
+      React: 'react',
+      ReactDOM: 'react-dom',
     },
   },
 }
 ```
+
+| Option | Type | Default | Description |
+|---|---|---|---|
+| `sourcemap` | `boolean \| 'inline' \| 'hidden'` | `true` | JS bundle sourcemap, passed to rolldown's `output.sourcemap` (declarations never get maps) |
+| `filesize` | `boolean` | `true` | Log raw + gzip size of each emitted chunk |
+| `visualise` | `object \| false` | `{ template: 'network', gzipSize: true, outputDir: 'analysis' }` | Write a [rollup-plugin-visualizer](https://github.com/btd/rollup-plugin-visualizer) report next to each bundle (`<outputDir>/<file>.html`); `false` disables it |
+| `globals` | `Record<string, string>` | React, ReactDOM, styled-components | UMD/IIFE globals, written **`{ GlobalName: 'module-id' }`** — the map is inverted (`swapGlobals`) before it is handed to rolldown's `output.globals` |
 
 ### Advanced build options
 

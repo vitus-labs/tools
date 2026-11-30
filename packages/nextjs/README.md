@@ -103,8 +103,10 @@ Build errors are not ignored by default — strict type checking is enforced.
 | Export | Description |
 |---|---|
 | `withVitusLabs(config?)` | Wraps a Next.js config object or config function with defaults |
-| `securityHeaders()` | Returns the security headers array (for custom use) |
+| `securityHeaders(config?)` | Returns Next.js `headers()` route entries — `[{ source: '/(.*)', headers }]`, or `[]` when no headers remain. `config` takes the same forms as the `headers` option (default `true`) |
 | `NextjsToolsConfig` | TypeScript type for the config shape |
+| `HeadersConfig` | TypeScript type of the `headers` option (`boolean`, override record, or callback) |
+| `SecurityHeader` | TypeScript type of one header: `{ key: string; value: string }` |
 
 ## License
 

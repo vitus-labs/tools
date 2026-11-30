@@ -61,7 +61,18 @@ export default {
 
 ### Generated platforms
 
-Android, Apple icon, Apple startup, Coast, Favicons, Firefox, Windows, Yandex.
+Android, Apple icon, Apple startup, Favicons, Windows, Yandex.
+
+`favicons` v7 no longer has Coast or Firefox platforms — it rejects those toggles with `Unsupported platform coast` / `Unsupported platform firefox`. The built-in `platforms` defaults still enable both, so turn them off:
+
+```js
+export default {
+  favicon: {
+    platforms: { coast: false, firefox: false },
+    icons: [/* ... */],
+  },
+}
+```
 
 ## Programmatic API
 

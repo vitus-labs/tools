@@ -8,7 +8,7 @@ Shared [Vitest](https://vitest.dev) configuration for consistent testing across 
 bun add -d @vitus-labs/tools-vitest
 ```
 
-**Peer dependency:** `vitest >= 4`
+**Peer dependencies:** `vitest >= 4`, `vite ^6 || ^7 || ^8`, and optionally `@vitest/coverage-v8 >= 4` (for coverage)
 
 ## Usage
 
