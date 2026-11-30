@@ -1,4 +1,7 @@
-import { describe, expect, it } from 'vitest'
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import path from 'node:path'
+import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import {
   deriveTitle,
   detectComponentKind,
@@ -6,6 +9,7 @@ import {
   extractDimensionNames,
   extractExplicitTitle,
   extractNamedExports,
+  findManualStories,
   isReactComponent,
   isRocketstoriesPattern,
   isRocketstyleComponent,
@@ -275,5 +279,45 @@ describe('extractDimensionNames', () => {
     expect(
       extractDimensionNames('component.config({ name: "Badge" })'),
     ).toEqual([])
+  })
+})
+
+describe('findManualStories', () => {
+  let dir: string
+
+  beforeEach(() => {
+    dir = mkdtempSync(path.join(tmpdir(), 'vl-stories-'))
+    writeFileSync(path.join(dir, 'index.tsx'), 'export default Button')
+  })
+
+  afterEach(() => {
+    rmSync(dir, { recursive: true, force: true })
+  })
+
+  it('should return nothing when the component has no stories', async () => {
+    expect(await findManualStories(dir)).toEqual([])
+  })
+
+  it('should find stories in the __stories__ folder', async () => {
+    mkdirSync(path.join(dir, '__stories__'))
+    writeFileSync(path.join(dir, '__stories__', 'Button.stories.tsx'), '')
+
+    expect(await findManualStories(dir)).toEqual([
+      path.join(dir, '__stories__', 'Button.stories.tsx'),
+    ])
+  })
+
+  it('should find sibling *.stories.* files next to the component', async () => {
+    writeFileSync(path.join(dir, 'Button.stories.tsx'), '')
+    writeFileSync(path.join(dir, 'Button.stories.mdx'), '')
+
+    expect((await findManualStories(dir)).sort()).toEqual([
+      path.join(dir, 'Button.stories.mdx'),
+      path.join(dir, 'Button.stories.tsx'),
+    ])
+  })
+
+  it('should return nothing for a missing directory', async () => {
+    expect(await findManualStories(path.join(dir, 'missing'))).toEqual([])
   })
 })

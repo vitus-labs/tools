@@ -101,8 +101,12 @@ describe('scaffoldStorybook', () => {
   it('should create Storybook project files', () => {
     const { created: files } = scaffoldStorybook(dir, 'my-stories')
 
-    expect(files).toContain('.storybook/main.ts')
-    expect(files).toContain('.storybook/preview.ts')
+    expect(files).toContain('package.json')
+    expect(files).toContain('vl-tools.config.mjs')
+    // vl_stories uses tools-storybook's built-in config dir; a project
+    // .storybook/ folder would be dead
+    expect(files.some((f) => f.startsWith('.storybook/'))).toBe(false)
+    expect(existsSync(join(dir, '.storybook'))).toBe(false)
 
     for (const file of files) {
       expect(existsSync(join(dir, file))).toBe(true)

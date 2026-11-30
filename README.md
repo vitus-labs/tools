@@ -72,7 +72,7 @@ bun run pkgs:clean
 
 ```json
 {
-  "$schema": "https://biomejs.dev/schemas/2.5.15/schema.json",
+  "$schema": "https://biomejs.dev/schemas/2.6.9/schema.json",
   "extends": ["@vitus-labs/tools-lint/biome"]
 }
 ```

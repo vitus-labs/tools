@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 vi.mock('rolldown-plugin-dts', () => ({
@@ -30,7 +31,7 @@ const { mockConfig, mockPKG } = vi.hoisted(() => ({
     filesize: true,
     sourcemap: true,
     external: ['react/jsx-runtime'],
-    globals: { react: 'React' },
+    globals: { React: 'react' },
   } as Record<string, any>,
   mockPKG: {
     name: '@test/pkg',
@@ -163,6 +164,27 @@ describe('rolldownConfig', () => {
     expect(config.transform?.define?.__NODE__).toBe('true')
   })
 
+  it('should declare every injected platform global in global/index.d.ts', () => {
+    const config = rolldownConfig({
+      file: 'lib/index.js',
+      format: 'es',
+      env: 'development',
+      platform: 'node',
+    })
+    const dts = readFileSync(
+      new URL('../../global/index.d.ts', import.meta.url),
+      'utf8',
+    )
+    const injected = Object.keys(config.transform?.define ?? {}).filter((k) =>
+      k.startsWith('__'),
+    )
+
+    expect(injected).toContain('__VERSION__')
+    for (const key of injected) {
+      expect(dts).toMatch(new RegExp(`const ${key}:`))
+    }
+  })
+
   it('should add process.env.NODE_ENV for production builds', () => {
     const config = rolldownConfig({
       file: 'lib/index.js',
@@ -291,7 +313,7 @@ describe('rolldownConfig', () => {
       platform: 'universal',
     })
 
-    expect(config.output.globals).toEqual({ React: 'react' })
+    expect(config.output.globals).toEqual({ react: 'React' })
   })
 
   it('should set correct dir and entryFileNames from file path', () => {

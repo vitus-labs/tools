@@ -11,6 +11,12 @@ export const isRocketstoriesPattern = (code: string): boolean =>
 /**
  * Check if a file exports a rocketstyle component.
  * Rocketstyle components use .config(), .theme(), .states(), .variants(), etc.
+ *
+ * This is a deliberately loose text heuristic: any call to one of these
+ * methods marks the file. It does not require a rocketstyle import, because
+ * components that extend another rocketstyle component
+ * (`Base.config({ ... }).theme(...)`) or come from a project wrapper never
+ * import `@vitus-labs/rocketstyle` directly.
  */
 export const isRocketstyleComponent = (code: string): boolean =>
   /\.(config|theme|states|variants|sizes|multiple|readOnly)\s*\(/.test(code)
@@ -138,18 +144,19 @@ export const deriveTitle = (
 }
 
 /**
- * Find all story files for a given component directory.
- * Returns empty array if no __stories__ folder exists.
+ * Find all manual story files for a given component directory: siblings of
+ * the component (`Button/Button.stories.tsx`) and files in its `__stories__`
+ * folder (`Button/__stories__/Button.stories.tsx`).
+ * Returns an empty array when there are none.
  */
 export const findManualStories = async (
   componentDir: string,
 ): Promise<string[]> => {
-  const storiesDir = path.join(componentDir, '__stories__')
+  if (!existsSync(componentDir)) return []
 
-  if (!existsSync(storiesDir)) return []
-
-  return glob(['*.stories.{ts,tsx,js,jsx,md,mdx}'], {
-    cwd: storiesDir,
+  const pattern = '*.stories.{ts,tsx,js,jsx,md,mdx}'
+  return glob([pattern, `__stories__/${pattern}`], {
+    cwd: componentDir,
     absolute: true,
   })
 }

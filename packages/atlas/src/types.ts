@@ -41,7 +41,15 @@ export interface BundleSizeResult {
 }
 
 export interface VersionDriftResult {
-  drifts: { dependency: string; versions: Record<string, string[]> }[]
+  drifts: {
+    dependency: string
+    /**
+     * Which specs were compared: `install` = dependencies + devDependencies,
+     * `peer` = peerDependencies. The two are never compared with each other.
+     */
+    kind: 'install' | 'peer'
+    versions: Record<string, string[]>
+  }[]
   hasDrifts: boolean
 }
 

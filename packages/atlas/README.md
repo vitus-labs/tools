@@ -108,8 +108,8 @@ Atlas runs the following analyses on your monorepo:
 | **Cycles** | Detects circular dependencies via DFS coloring |
 | **Impact** | Maps transitive dependents via reverse BFS |
 | **Depth** | Computes dependency chain depth and critical path |
-| **Bundle Size** | Estimates `lib/` output sizes (own + transitive) |
-| **Version Drift** | Flags external dependencies with mismatched versions across packages |
+| **Bundle Size** | Estimates shipped `lib/` size (own + transitive): only `.js` / `.mjs` / `.cjs` files count — sourcemaps, `.d.ts` and build reports don't — and paths excluded by `!`-negated `package.json` `files` entries are skipped |
+| **Version Drift** | Flags external dependencies with mismatched specs across packages, comparing like for like: installed specs (`dependencies` + `devDependencies`) with each other, and `peerDependencies` ranges only with other peer ranges (reported as `name (peer)`). A package's own dev pin vs its own peer range is never drift |
 | **Health Score** | 0-100 score per package based on cycles, orphans, depth, drift |
 | **Change Frequency** | Git commit frequency per package + hotspot detection |
 

@@ -32,6 +32,24 @@ const joinUrlPath = (base = '', sub = '') => {
   return joined || '/'
 }
 
+// Platforms favicons v7 removed. Enabling one (any truthy value) makes
+// favicons throw `Unsupported platform <name>` and fail the whole run, so
+// they are always stripped here — with a warning when enabled.
+const REMOVED_PLATFORMS = ['coast', 'firefox']
+
+const dropRemovedPlatforms = (platforms: Record<string, unknown>) => {
+  const result = { ...platforms }
+  for (const name of REMOVED_PLATFORMS) {
+    if (result[name]) {
+      console.warn(
+        `[favicon] \`platforms.${name}\` is not supported by favicons v7 and is ignored.`,
+      )
+    }
+    delete result[name]
+  }
+  return result
+}
+
 const resolveConfig = () => {
   const { icons, platforms, path, ...restConfig } =
     VL_CONFIG('favicon').merge(configuration).config
@@ -56,7 +74,10 @@ const resolveConfig = () => {
 
   return {
     icons: sources as IconSource[],
-    options: { ...restConfig, icons: platformToggles },
+    options: {
+      ...restConfig,
+      icons: dropRemovedPlatforms(platformToggles ?? {}),
+    },
     basePath: path as string | undefined,
   }
 }

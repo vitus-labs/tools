@@ -201,17 +201,13 @@ const scaffoldStorybook = (dir: string, name: string): ScaffoldResult => {
 }
 `
 
-  const mainTs = `export { default } from '@vitus-labs/tools-storybook/storybook/main'
-`
-  const previewTs = `export { default } from '@vitus-labs/tools-storybook/storybook/preview'
-`
-
+  // No `.storybook/` files: the `vl_stories*` scripts run Storybook with
+  // tools-storybook's own built-in config dir and never read a project
+  // `.storybook/` folder — everything is configured in vl-tools.config.mjs.
   return writeFiles(dir, [
     ['package.json', json(pkgJson)],
     ['biome.json', biomeConfig()],
     ['vl-tools.config.mjs', vlConfig],
-    ['.storybook/main.ts', mainTs],
-    ['.storybook/preview.ts', previewTs],
   ])
 }
 

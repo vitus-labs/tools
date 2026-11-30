@@ -85,11 +85,12 @@ Dependency ranges written by both `scaffold_package` and `add_tooling` (from `sr
 |---|---|
 | `@vitus-labs/tools-*` | `^2.0.0` |
 | `typescript` | `^7.0.2` |
-| `vitest`, `@vitest/coverage-v8` | `^5.0.3` |
-| `vite` | `^8.3.3` |
-| `@biomejs/biome` | `^2.5.15` |
-| `react`, `react-dom`, `@types/react` | `^19.3.0` |
-| `next` | `^16.3.8` |
+| `vitest`, `@vitest/coverage-v8` | `^5.1.2` |
+| `vite` | `^8.4.0` |
+| `@biomejs/biome` | `^2.6.9` |
+| `react`, `react-dom` | `^19.3.1` |
+| `@types/react` | `^19.3.3` |
+| `next` | `^16.4.6` |
 
 ### `add_tooling`
 

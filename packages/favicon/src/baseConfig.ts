@@ -37,6 +37,9 @@ const configuration = {
   // Empty by default - set it in `vl-tools.config.mjs`.
   icons: [] as IconSource[],
   // Per-platform toggles, passed to `favicons` as its `icons` option.
+  // Only platforms favicons v7 supports — it dropped Opera Coast and
+  // Firefox OS (`coast` / `firefox` are stripped with a warning, see
+  // REMOVED_PLATFORMS in generateFavicon.ts).
   platforms: {
     // Platform Options:
     // - offset - offset in percentage
@@ -44,16 +47,14 @@ const configuration = {
     //   * false - use default
     //   * true - force use default, e.g. set background for Android icons
     //   * color - set background for the specified icons
-    //   * mask - apply mask in order to create circle icon (applied by default for firefox). `boolean`
-    //   * overlayGlow - apply glow effect after mask has been applied (applied by default for firefox). `boolean`
+    //   * mask - apply mask in order to create circle icon. `boolean`
+    //   * overlayGlow - apply glow effect after mask has been applied. `boolean`
     //   * overlayShadow - apply drop shadow after mask has been applied .`boolean`
     //
     android: true, // Create Android homescreen icon. `boolean` or `{ offset, background, mask, overlayGlow, overlayShadow }` or an array of sources
     appleIcon: true, // Create Apple touch icons. `boolean` or `{ offset, background, mask, overlayGlow, overlayShadow }` or an array of sources
     appleStartup: true, // Create Apple startup images. `boolean` or `{ offset, background, mask, overlayGlow, overlayShadow }` or an array of sources
-    coast: true, // Create Opera Coast icon. `boolean` or `{ offset, background, mask, overlayGlow, overlayShadow }` or an array of sources
     favicons: true, // Create regular favicons. `boolean` or `{ offset, background, mask, overlayGlow, overlayShadow }` or an array of sources
-    firefox: true, // Create Firefox OS icons. `boolean` or `{ offset, background, mask, overlayGlow, overlayShadow }` or an array of sources
     windows: true, // Create Windows 8 tile icons. `boolean` or `{ offset, background, mask, overlayGlow, overlayShadow }` or an array of sources
     yandex: true, // Create Yandex browser icon. `boolean` or `{ offset, background, mask, overlayGlow, overlayShadow }` or an array of sources
   },

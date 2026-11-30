@@ -43,6 +43,44 @@ describe('analyzeBundleSize', () => {
     expect(result.sizeMap['@scope/pkg-a']?.libSize).toBe(1000)
   })
 
+  it('should count only shipped JS (no .map, .d.ts or report HTML)', () => {
+    const pkgDir = join(tmpDir, 'pkg-a')
+    const libDir = join(pkgDir, 'lib')
+    mkdirSync(join(libDir, 'types'), { recursive: true })
+    mkdirSync(join(libDir, 'analysis'), { recursive: true })
+    writeFileSync(join(libDir, 'index.js'), 'x'.repeat(100))
+    writeFileSync(join(libDir, 'index.cjs'), 'x'.repeat(20))
+    writeFileSync(join(libDir, 'chunk.mjs'), 'x'.repeat(3))
+    writeFileSync(join(libDir, 'index.js.map'), 'x'.repeat(5000))
+    writeFileSync(join(libDir, 'index.d.ts'), 'x'.repeat(5000))
+    writeFileSync(join(libDir, 'types', 'index.d.ts'), 'x'.repeat(5000))
+    writeFileSync(join(libDir, 'analysis', 'index.html'), 'x'.repeat(5000))
+
+    const graph: DepGraph = { nodes: [makeNode('a', pkgDir)], edges: [] }
+    expect(analyzeBundleSize(graph).sizeMap.a?.libSize).toBe(123)
+  })
+
+  it('should skip JS excluded by package.json `files` negations', () => {
+    const pkgDir = join(tmpDir, 'pkg-a')
+    const libDir = join(pkgDir, 'lib')
+    mkdirSync(join(libDir, 'analysis'), { recursive: true })
+    mkdirSync(join(libDir, 'dev'), { recursive: true })
+    writeFileSync(
+      join(pkgDir, 'package.json'),
+      JSON.stringify({
+        name: 'a',
+        files: ['lib', '!lib/analysis', '!./lib/dev/', '!lib/**/*.test.js'],
+      }),
+    )
+    writeFileSync(join(libDir, 'index.js'), 'x'.repeat(100))
+    writeFileSync(join(libDir, 'index.test.js'), 'x'.repeat(1000))
+    writeFileSync(join(libDir, 'analysis', 'stats.js'), 'x'.repeat(1000))
+    writeFileSync(join(libDir, 'dev', 'index.js'), 'x'.repeat(1000))
+
+    const graph: DepGraph = { nodes: [makeNode('a', pkgDir)], edges: [] }
+    expect(analyzeBundleSize(graph).sizeMap.a?.libSize).toBe(100)
+  })
+
   it('should return 0 for packages without lib/', () => {
     const pkgDir = join(tmpDir, 'pkg-a')
     mkdirSync(pkgDir, { recursive: true })

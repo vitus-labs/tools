@@ -95,29 +95,78 @@ describe('detectVersionDrift', () => {
     expect(result.hasDrifts).toBe(false)
   })
 
-  it('should check across dep types', () => {
-    const dirA = join(tmpDir, 'a')
-    const dirB = join(tmpDir, 'b')
-    writePkg(dirA, {
+  const graphOf = (...names: string[]): DepGraph => ({
+    nodes: names.map((name) => ({
+      name: `@s/${name}`,
+      version: '1.0.0',
+      path: join(tmpDir, name),
+      private: false,
+    })),
+    edges: [],
+  })
+
+  it('should compare dependencies and devDependencies across packages', () => {
+    writePkg(join(tmpDir, 'a'), {
       name: '@s/a',
       dependencies: { react: '^18.0.0' },
     })
-    writePkg(dirB, {
+    writePkg(join(tmpDir, 'b'), {
       name: '@s/b',
-      peerDependencies: { react: '^19.0.0' },
+      devDependencies: { react: '^19.0.0' },
     })
 
-    const graph: DepGraph = {
-      nodes: [
-        { name: '@s/a', version: '1.0.0', path: dirA, private: false },
-        { name: '@s/b', version: '1.0.0', path: dirB, private: false },
-      ],
-      edges: [],
-    }
+    const result = detectVersionDrift(graphOf('a', 'b'))
+    expect(result.drifts).toEqual([
+      {
+        dependency: 'react',
+        kind: 'install',
+        versions: { '^18.0.0': ['@s/a'], '^19.0.0': ['@s/b'] },
+      },
+    ])
+  })
 
-    const result = detectVersionDrift(graph)
-    expect(result.hasDrifts).toBe(true)
-    expect(result.drifts[0]?.dependency).toBe('react')
+  it("should not compare a package's own dev pin with its own peer range", () => {
+    writePkg(join(tmpDir, 'a'), {
+      name: '@s/a',
+      devDependencies: { '@emotion/react': '^11.14.0' },
+      peerDependencies: { '@emotion/react': '>= 11' },
+    })
+
+    expect(detectVersionDrift(graphOf('a')).hasDrifts).toBe(false)
+  })
+
+  it('should not compare install specs with peer ranges across packages', () => {
+    writePkg(join(tmpDir, 'a'), {
+      name: '@s/a',
+      dependencies: { react: '^19.2.0' },
+    })
+    writePkg(join(tmpDir, 'b'), {
+      name: '@s/b',
+      peerDependencies: { react: '>= 18' },
+    })
+
+    expect(detectVersionDrift(graphOf('a', 'b')).hasDrifts).toBe(false)
+  })
+
+  it('should flag peer ranges that differ across packages as peer drift', () => {
+    writePkg(join(tmpDir, 'a'), {
+      name: '@s/a',
+      devDependencies: { react: '^19.2.0' },
+      peerDependencies: { react: '>= 18' },
+    })
+    writePkg(join(tmpDir, 'b'), {
+      name: '@s/b',
+      devDependencies: { react: '^19.2.0' },
+      peerDependencies: { react: '>= 19' },
+    })
+
+    expect(detectVersionDrift(graphOf('a', 'b')).drifts).toEqual([
+      {
+        dependency: 'react',
+        kind: 'peer',
+        versions: { '>= 18': ['@s/a'], '>= 19': ['@s/b'] },
+      },
+    ])
   })
 })
 

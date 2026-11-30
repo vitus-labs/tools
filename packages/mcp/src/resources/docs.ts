@@ -97,7 +97,7 @@ Shared Biome configuration. Ships @biomejs/biome as a dependency.
 ## Usage
 \`\`\`json
 {
-  "$schema": "https://biomejs.dev/schemas/2.5.15/schema.json",
+  "$schema": "https://biomejs.dev/schemas/2.6.9/schema.json",
   "extends": ["@vitus-labs/tools-lint/biome"]
 }
 \`\`\`
@@ -173,9 +173,9 @@ __VERSION__, __BROWSER__, __NODE__, __WEB__, __NATIVE__, __CLIENT__
 export default {
   build: {
     sourceDir: 'src', outputDir: 'lib', typescript: true,
-    esModulesOnly: false, replaceGlobals: true,
+    replaceGlobals: true,
     external: ['react/jsx-runtime'],
-    globals: { react: 'React' },
+    globals: { React: 'react' },
   },
 }
 \`\`\`
@@ -292,7 +292,8 @@ Peer deps: react >= 19, react-dom >= 19.
 { "scripts": { "stories": "vl_stories", "stories:build": "vl_stories-build" } }
 \`\`\`
 
-Config files:
+No .storybook/ directory is needed: vl_stories / vl_stories-build run Storybook with this package's built-in config dir and do not read a project .storybook/ folder. Configure everything in vl-tools.config.mjs.
+Only when running Storybook's own CLI (storybook dev -c .storybook) re-use the presets:
 \`\`\`ts
 // .storybook/main.ts
 export { default } from '@vitus-labs/tools-storybook/storybook/main'

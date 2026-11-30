@@ -88,10 +88,12 @@ const richMockData: AnalysisData = {
     drifts: [
       {
         dependency: 'lodash',
+        kind: 'install',
         versions: { '4.17.21': ['@s/a'], '4.17.20': ['@s/b'] },
       },
       {
         dependency: 'react',
+        kind: 'install',
         versions: { '18.2.0': ['@s/a', '@s/c'], '18.3.0': ['@s/b'] },
       },
     ],
@@ -122,6 +124,29 @@ const richMockData: AnalysisData = {
 }
 
 describe('generateMarkdownReport', () => {
+  it('should label peer-range drift', () => {
+    const md = generateMarkdownReport({
+      ...mockData,
+      versionDrift: {
+        drifts: [
+          {
+            dependency: 'react',
+            kind: 'peer',
+            versions: { '>= 18': ['@s/a'], '>= 19': ['@s/b'] },
+          },
+        ],
+        hasDrifts: true,
+      },
+    })
+    expect(md).toContain('| react (peer) | >= 18, >= 19 |')
+  })
+
+  it('should start with the heading on its own line', () => {
+    const md = generateMarkdownReport(mockData)
+    expect(md.split('\n')[0]).toBe('# Atlas — Dependency Analysis Report')
+    expect(md.split('\n')[1]).toBe('')
+  })
+
   it('should include title', () => {
     const md = generateMarkdownReport(mockData)
     expect(md).toContain('# Atlas')
