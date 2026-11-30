@@ -23,7 +23,7 @@ export default {
   // when a package sets its own `external` in vl-tools.config.mjs.
   external: ['react/jsx-runtime'] as (string | RegExp)[],
   globals: {
-    react: 'React',
+    React: 'react',
     ReactDOM: 'react-dom',
     styled: 'styled-components',
   },

@@ -65,7 +65,9 @@ import '@vitus-labs/tools-storybook/storybook/manager'
 
 ### Auto-discovery
 
-Components can be automatically discovered and turned into stories without writing manual `.stories.tsx` files. Auto-discovery is **opt-in** (`autoDiscovery: true`): it adds `index.*` globs to the stories globs, so the indexer sees component `index.ts` files and generates virtual story modules. Components that already have manual stories are skipped.
+Components can be automatically discovered and turned into stories without writing manual `.stories.tsx` files. Auto-discovery is **opt-in** (`autoDiscovery: true`): it adds `index.*` globs to the stories globs, so the indexer sees component `index.ts` files and generates virtual story modules. Components that already have manual stories — a sibling `*.stories.*` file next to the component's `index.*` or any `*.stories.*` file in its `__stories__/` folder — are skipped.
+
+A component counts as rocketstyle when its `index.*` source calls any of `.config(` / `.theme(` / `.states(` / `.variants(` / `.sizes(` / `.multiple(` / `.readOnly(` — a loose text heuristic (no rocketstyle import is required, so components extending another rocketstyle component are detected). A plain React component that happens to call e.g. `.config(` gets rocketstyle-style stories; give it a manual story to opt out.
 
 - **Rocketstyle components** get stories with dimension exports (states, sizes, variants) and pseudo-state rendering. The generated stories import from the configured `rocketstories.module` (default `@vitus-labs/rocketstories`), which is not a dependency of this package — install it in your project
 - **Plain React components** get a basic story with title and default render

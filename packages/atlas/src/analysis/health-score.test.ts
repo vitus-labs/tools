@@ -148,6 +148,7 @@ describe('computeHealthScores', () => {
       drifts: [
         {
           dependency: 'lodash',
+          kind: 'install',
           versions: { '4.17.21': ['a'], '4.17.20': ['b'] },
         },
       ],
@@ -184,11 +185,31 @@ describe('computeHealthScores', () => {
     // 'a' appears in 5 different drift entries => 5 * 5 = 25, capped at 20
     const versionDrift: VersionDriftResult = {
       drifts: [
-        { dependency: 'dep1', versions: { '1.0.0': ['a'], '2.0.0': ['b'] } },
-        { dependency: 'dep2', versions: { '1.0.0': ['a'], '2.0.0': ['b'] } },
-        { dependency: 'dep3', versions: { '1.0.0': ['a'], '2.0.0': ['b'] } },
-        { dependency: 'dep4', versions: { '1.0.0': ['a'], '2.0.0': ['b'] } },
-        { dependency: 'dep5', versions: { '1.0.0': ['a'], '2.0.0': ['b'] } },
+        {
+          dependency: 'dep1',
+          kind: 'install',
+          versions: { '1.0.0': ['a'], '2.0.0': ['b'] },
+        },
+        {
+          dependency: 'dep2',
+          kind: 'install',
+          versions: { '1.0.0': ['a'], '2.0.0': ['b'] },
+        },
+        {
+          dependency: 'dep3',
+          kind: 'install',
+          versions: { '1.0.0': ['a'], '2.0.0': ['b'] },
+        },
+        {
+          dependency: 'dep4',
+          kind: 'install',
+          versions: { '1.0.0': ['a'], '2.0.0': ['b'] },
+        },
+        {
+          dependency: 'dep5',
+          kind: 'install',
+          versions: { '1.0.0': ['a'], '2.0.0': ['b'] },
+        },
       ],
       hasDrifts: true,
     }
@@ -419,11 +440,31 @@ describe('computeHealthScores', () => {
     }
     const versionDrift: VersionDriftResult = {
       drifts: [
-        { dependency: 'd1', versions: { '1.0': ['a'], '2.0': ['b'] } },
-        { dependency: 'd2', versions: { '1.0': ['a'], '2.0': ['b'] } },
-        { dependency: 'd3', versions: { '1.0': ['a'], '2.0': ['b'] } },
-        { dependency: 'd4', versions: { '1.0': ['a'], '2.0': ['b'] } },
-        { dependency: 'd5', versions: { '1.0': ['a'], '2.0': ['b'] } },
+        {
+          dependency: 'd1',
+          kind: 'install',
+          versions: { '1.0': ['a'], '2.0': ['b'] },
+        },
+        {
+          dependency: 'd2',
+          kind: 'install',
+          versions: { '1.0': ['a'], '2.0': ['b'] },
+        },
+        {
+          dependency: 'd3',
+          kind: 'install',
+          versions: { '1.0': ['a'], '2.0': ['b'] },
+        },
+        {
+          dependency: 'd4',
+          kind: 'install',
+          versions: { '1.0': ['a'], '2.0': ['b'] },
+        },
+        {
+          dependency: 'd5',
+          kind: 'install',
+          versions: { '1.0': ['a'], '2.0': ['b'] },
+        },
       ],
       hasDrifts: true,
     }

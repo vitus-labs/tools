@@ -29,16 +29,19 @@ describe('favicon baseConfig', () => {
     expect(configuration.loadManifestWithCredentials).toBe(false)
   })
 
-  it('should have all icon platforms enabled', () => {
+  it('should enable every platform favicons v7 supports', () => {
     const icons = configuration.platforms
     expect(icons.android).toBe(true)
     expect(icons.appleIcon).toBe(true)
     expect(icons.appleStartup).toBe(true)
-    expect(icons.coast).toBe(true)
     expect(icons.favicons).toBe(true)
-    expect(icons.firefox).toBe(true)
     expect(icons.windows).toBe(true)
     expect(icons.yandex).toBe(true)
+  })
+
+  it('should not enable platforms favicons v7 removed (coast, firefox)', () => {
+    expect(configuration.platforms).not.toHaveProperty('coast')
+    expect(configuration.platforms).not.toHaveProperty('firefox')
   })
 
   it('should default icons to an empty array of sources', () => {

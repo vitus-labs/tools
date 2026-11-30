@@ -18,6 +18,7 @@ interface ReportJson {
   depTypeDistribution: Record<DepType, number>
   versionDrift: {
     dependency: string
+    kind: 'install' | 'peer'
     versions: Record<string, string[]>
     suggestion: string
   }[]
@@ -118,7 +119,10 @@ export const buildReportData = (data: AnalysisData): ReportJson => {
     depTypeDistribution,
     versionDrift: versionDrift.drifts.map((d) => ({
       ...d,
-      suggestion: `Align all packages to the same version of ${d.dependency}.`,
+      suggestion:
+        d.kind === 'peer'
+          ? `Align the peer range of ${d.dependency} across packages.`
+          : `Align all packages to the same version of ${d.dependency}.`,
     })),
     bundleSize: Object.entries(bundleSize.sizeMap)
       .map(([name, sizes]) => ({
@@ -234,7 +238,9 @@ const renderVersionDriftSection = (report: ReportJson): string[] => {
     const packages = Object.entries(d.versions)
       .map(([v, pkgs]) => pkgs.map((p) => `${p} (${v})`).join(', '))
       .join(', ')
-    lines.push(`| ${d.dependency} | ${versions} | ${packages} |`)
+    const dependency =
+      d.kind === 'peer' ? `${d.dependency} (peer)` : d.dependency
+    lines.push(`| ${dependency} | ${versions} | ${packages} |`)
   }
   lines.push('')
   return lines
@@ -291,7 +297,8 @@ export const formatMarkdownReport = (
   criticalPath: string[],
 ): string => {
   const sections = [
-    ['# Atlas — Dependency Analysis Report', ''],
+    '# Atlas — Dependency Analysis Report',
+    '',
     ...renderSummarySection(report, criticalPath),
     ...renderCyclesSection(report),
     ...renderHighImpactSection(report),

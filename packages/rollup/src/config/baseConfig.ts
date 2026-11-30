@@ -27,7 +27,7 @@ export default {
     '*.story.*',
   ],
   globals: {
-    react: 'React',
+    React: 'react',
     ReactDOM: 'react-dom',
     styled: 'styled-components',
   },

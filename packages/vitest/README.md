@@ -74,7 +74,7 @@ export default createVitestConfig(['src/storybook/**', 'src/bin/**'])
 - **Test files:** `src/**/*.test.ts`, `src/**/*.test.tsx`
 - **Coverage provider:** V8
 - **Coverage thresholds:** 90% statements, branches, functions, and lines
-- **Coverage excludes:** test files, index re-exports, bin scripts
+- **Coverage excludes:** test files (`src/**/*.test.ts(x)`), **every** `src/**/index.ts` file (not just re-export barrels — logic in an `index.ts` is not measured; `index.tsx` is), and `src/bin/**`. Exported as `DEFAULT_COVERAGE_EXCLUDE`
 
 ## Monorepo setup
 

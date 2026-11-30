@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 const {
@@ -30,7 +31,7 @@ const {
     include: ['src'],
     exclude: ['node_modules/**'],
     external: ['react/jsx-runtime'],
-    globals: { react: 'React' },
+    globals: { React: 'react' },
   } as Record<string, any>,
   mockPKG: {
     name: '@test/pkg',
@@ -222,6 +223,29 @@ describe('rollupConfig', () => {
     )
   })
 
+  it('should declare every injected platform global in global/index.d.ts', () => {
+    rollupConfig({
+      file: 'lib/index.js',
+      format: 'es',
+      env: 'development',
+      platform: 'node',
+    })
+    const [options] = mockReplace.mock.calls.at(-1) as [
+      { values: Record<string, string> },
+    ]
+    const { values } = options
+    const dts = readFileSync(
+      new URL('../../global/index.d.ts', import.meta.url),
+      'utf8',
+    )
+    const injected = Object.keys(values).filter((k) => k.startsWith('__'))
+
+    expect(injected).toContain('__VERSION__')
+    for (const key of injected) {
+      expect(dts).toMatch(new RegExp(`const ${key}:`))
+    }
+  })
+
   it('should add process.env.NODE_ENV for production', () => {
     rollupConfig({
       file: 'lib/index.js',
@@ -321,7 +345,7 @@ describe('rollupConfig', () => {
       platform: 'universal',
     })
 
-    expect(config.output.globals).toEqual({ React: 'react' })
+    expect(config.output.globals).toEqual({ react: 'React' })
   })
 
   it('resolves api-extractor untrimmed path under the project folder', () => {
