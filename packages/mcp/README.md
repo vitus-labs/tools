@@ -77,9 +77,25 @@ Scaffold a new project pre-configured with @vitus-labs/tools.
 - **nextjs** — Next.js app with @vitus-labs/tools-nextjs integration
 - **storybook** — Storybook setup with @vitus-labs/tools-storybook
 
+Refuses to run if `directory` already contains a `package.json` (use `add_tooling` instead). Any other file that already exists is left untouched and reported as skipped — nothing is overwritten.
+
+Dependency ranges written by both `scaffold_package` and `add_tooling` (from `src/versions.ts`):
+
+| Dependency | Range |
+|---|---|
+| `@vitus-labs/tools-*` | `^2.0.0` |
+| `typescript` | `^7.0.2` |
+| `vitest`, `@vitest/coverage-v8` | `^5.0.3` |
+| `vite` | `^8.3.3` |
+| `@biomejs/biome` | `^2.5.15` |
+| `react`, `react-dom`, `@types/react` | `^19.3.0` |
+| `next` | `^16.3.8` |
+
 ### `add_tooling`
 
 Add @vitus-labs/tools packages to an existing project. Merges dependencies, scripts, and config files into the existing package.json.
+
+Nothing existing is overwritten: a dependency already declared in any dependency section (`dependencies`, `devDependencies`, `peerDependencies`, `optionalDependencies`), a script with the same name, or a config file that already exists is skipped and listed in the result.
 
 | Parameter | Type | Description |
 |---|---|---|
@@ -101,11 +117,14 @@ Analyze a project for @vitus-labs/tools configuration issues.
 | Missing package.json | error | No package.json found |
 | Invalid JSON | error | package.json is not valid JSON |
 | Missing ESM | warning | Missing `"type": "module"` |
-| Missing tsconfig | warning | No tsconfig.json or non-standard extends |
-| Missing Biome | warning | No biome.json (detects legacy ESLint) |
+| Missing tsconfig | warning | No tsconfig.json |
+| Non-preset tsconfig | info | tsconfig.json `extends` something other than @vitus-labs/tools-typescript |
+| Missing Biome | warning | No biome.json / biome.jsonc and no ESLint config |
+| ESLint instead of Biome | info | No Biome config, but an ESLint config was found |
 | Missing vl-tools.config | info | No vl-tools.config.mjs |
 | Missing exports.types | warning | exports["."].types not set |
-| Missing .js extensions | error | Relative imports without .js extension |
+| Missing exports.import | warning | exports["."].import not set |
+| Missing import extensions | error | Relative imports in `src/` (`.ts`/`.tsx`/`.mts`/`.cts`, excluding tests and `.d.ts`) without an explicit file extension. Any explicit extension is accepted (`.js`, `.ts`, `.json`, `.css`, …); at most 20 are listed individually, the rest are summarized in one extra issue |
 | Missing dependencies | error | Scripts reference tools not in dependencies |
 
 ## Resources

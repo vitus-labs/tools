@@ -139,11 +139,7 @@ Add CLI commands to your `scripts`:
 }
 ```
 
-Use the pre-built Storybook config in `.storybook/main.ts`:
-
-```ts
-export { default } from '@vitus-labs/tools-storybook/storybook/main'
-```
+The commands run Storybook with the package's built-in config — no `.storybook/` directory is needed (a project `.storybook/` is not read by them).
 
 Configure via `vl-tools.config.mjs` (key: `stories`):
 
@@ -161,10 +157,10 @@ export default {
 
 ## Versioning
 
-This monorepo uses [Lerna](https://lerna.js.org) with fixed versioning — all packages share the same version number.
+This monorepo uses [Changesets](https://github.com/changesets/changesets) with a fixed version group — all packages share the same version number.
 
-- **Stable releases** are published from `main`
-- **Prerelease versions** (`alpha`, `beta`) can be published from `feature/*` and `release/*` branches
+- **Stable releases** are published from `main` by merging the "Version Packages" PR
+- **Snapshot prereleases** (`alpha`, npm tag `next`) are published from `feature/**` and `release/**` branches
 
 ## License
 

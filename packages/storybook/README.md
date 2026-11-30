@@ -42,7 +42,9 @@ For monorepos:
 
 ### Storybook config files
 
-Create a `.storybook/` directory with these files:
+No `.storybook/` directory is needed. The `vl_stories*` commands run Storybook with this package's own built-in config directory, so a `.storybook/` folder in your project is **not** read by them — configure everything through `vl-tools.config.mjs`.
+
+Only if you run Storybook's own CLI (`storybook dev -c .storybook`) instead, re-use the presets like this:
 
 ```ts
 // .storybook/main.ts
@@ -55,8 +57,8 @@ export { default } from '@vitus-labs/tools-storybook/storybook/preview'
 ```
 
 ```ts
-// .storybook/manager.ts
-export { default } from '@vitus-labs/tools-storybook/storybook/manager'
+// .storybook/manager.ts — side-effect module, it has no default export
+import '@vitus-labs/tools-storybook/storybook/manager'
 ```
 
 ## Features
@@ -65,7 +67,7 @@ export { default } from '@vitus-labs/tools-storybook/storybook/manager'
 
 Components can be automatically discovered and turned into stories without writing manual `.stories.tsx` files. Auto-discovery is **opt-in** (`autoDiscovery: true`): it adds `index.*` globs to the stories globs, so the indexer sees component `index.ts` files and generates virtual story modules. Components that already have manual stories are skipped.
 
-- **Rocketstyle components** get stories with dimension exports (states, sizes, variants) and pseudo-state rendering
+- **Rocketstyle components** get stories with dimension exports (states, sizes, variants) and pseudo-state rendering. The generated stories import from the configured `rocketstories.module` (default `@vitus-labs/rocketstories`), which is not a dependency of this package — install it in your project
 - **Plain React components** get a basic story with title and default render
 
 ### Rocketstories integration
@@ -76,7 +78,9 @@ The Vite plugin generates story imports from a configurable rocketstories module
 
 - `vite` — uses `@storybook/react-vite` (default)
 - `next` — uses `@storybook/nextjs-vite` with `next/font` mocking
-- `react-native` — uses `@storybook/react-vite` with `react-native-web` aliasing and `.web.*` extension priority
+- `react-native` — uses `@storybook/react-vite` with `react-native-web` aliasing and `.native.*` extension priority
+
+The web frameworks (`vite`, `next`) resolve `.web.*` files first instead.
 
 ### Included addons
 
@@ -124,7 +128,8 @@ This controls what auto-discovered stories import. When your rocketstories wrapp
 
 | Export | Description |
 |---|---|
-| `@vitus-labs/tools-storybook` | Config utilities (`CONFIG`, types) |
+| `@vitus-labs/tools-storybook` | Config utilities (`CONFIG`, `TS_CONFIG`, types) |
+| `@vitus-labs/tools-storybook/storybook` | Programmatic options used by the CLI: `storybookStandalone` (dev) and `storybookBuild` (static build) |
 | `@vitus-labs/tools-storybook/storybook/main` | Storybook main config |
 | `@vitus-labs/tools-storybook/storybook/preview` | Storybook preview config |
 | `@vitus-labs/tools-storybook/storybook/manager` | Storybook manager config |

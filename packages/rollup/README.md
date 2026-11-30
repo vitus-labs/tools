@@ -36,12 +36,14 @@ The build tool reads your `package.json` to determine what output bundles to pro
 |---|---|---|
 | `exports.import` | ESM | universal |
 | `exports.require` | CJS | universal |
-| `main` | CJS or ESM | universal |
+| `main` | CJS (ESM when `"type": "module"`) | universal |
 | `module` | ESM | universal |
 | `browser` | same as source | browser |
 | `react-native` | ESM | native |
 | `umd:main` | UMD | — |
 | `unpkg` | UMD (minified) | — |
+
+`exports` is only read when the package has `"type": "module"`; otherwise only the top-level fields (`main`, `module`, …) produce bundles. Only the root entry is built — with a subpath map, that is `exports["."]`.
 
 TypeScript declarations are bundled into a single `.d.ts` file using API Extractor when `exports.types` (or `types`/`typings`) is set.
 
@@ -78,16 +80,19 @@ export default {
     sourceDir: 'src',
     outputDir: 'lib',
     typescript: true,
-    esModulesOnly: false,
     replaceGlobals: true,
     external: ['react/jsx-runtime'],
     globals: {
-      react: 'React',
-      'react-dom': 'ReactDOM',
+      React: 'react',
+      ReactDOM: 'react-dom',
     },
   },
 }
 ```
+
+`globals` is written **`{ GlobalName: 'module-id' }`** — the map is inverted (`swapGlobals`) before it is handed to Rollup's `output.globals`, which expects `{ 'module-id': 'GlobalName' }`.
+
+ESM vs CommonJS output is derived from `package.json` (`"type": "module"`), not from config.
 
 ## License
 

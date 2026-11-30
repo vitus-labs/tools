@@ -31,7 +31,7 @@ export default defineConfig({
 Parsed `package.json` of the consuming project, augmented with:
 
 - `bundleName` — camelCase package name (e.g. `@my-org/my-lib` → `myOrgMyLib`)
-- `externalDependencies` — merged `dependencies` + `peerDependencies` + `optionalDependencies` keys
+- `externalDependencies` — merged `dependencies` + `peerDependencies` + `optionalDependencies` keys, each passed through `expandExternal()` (so the entries are `RegExp`s that also match deep imports)
 
 ### `VL_CONFIG`
 
@@ -40,8 +40,10 @@ Loaded config from `vl-tools.config.mjs`. Returns a function to access config se
 ```ts
 const buildConfig = VL_CONFIG('build')
 buildConfig.get('sourceDir', 'src') // read with default
-buildConfig.merge({ outputDir: 'dist' }) // deep-merge
+buildConfig.merge({ outputDir: 'dist' }).config // deep-merge defaults
 ```
+
+`merge(defaults)` deep-merges the argument **underneath** the loaded section: values from `vl-tools.config.mjs` win, and the argument only fills in keys the user did not set (an explicit `undefined` never overrides a default). Arrays are replaced, not concatenated. It returns a new accessor; read the merged object via `.config`.
 
 Config files cascade: root configs load first, closest package config overrides.
 
@@ -64,6 +66,24 @@ Returns a function `(key, defaultValue)` to read dot-path keys from a JSON confi
 ### `swapGlobals(globals)`
 
 Inverts key/value pairs — used to convert rollup `globals` format.
+
+### `expandExternal(id)`
+
+Turns a bare package name into a `RegExp` that matches the package and any of its deep imports (`echarts` → `/^echarts(\/|$)/`, matching `echarts/core`). `RegExp` inputs are returned unchanged. Used to build `PKG.externalDependencies`.
+
+### `filesize(options?)`
+
+Rollup/rolldown-compatible plugin (`name: 'vl-filesize'`) that logs the raw and gzip size of every emitted chunk in `generateBundle`. Sizes are measured on the bytes actually emitted (no extra minification pass); assets are skipped.
+
+```ts
+import { filesize } from '@vitus-labs/tools-core'
+
+filesize({
+  name: (text) => text, // style the file name
+  value: (text) => text, // style the size column
+  log: console.log, // sink for each line
+})
+```
 
 ## Note
 

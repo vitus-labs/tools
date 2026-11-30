@@ -53,10 +53,17 @@ import { generateAtlas } from '@vitus-labs/tools-atlas'
 await generateAtlas({
   workspaces: ['packages/*'],
   depTypes: ['dependencies', 'peerDependencies'],
+  include: [],
+  exclude: [],
   outputPath: './atlas.html',
+  echartsCdn: 'https://cdn.jsdelivr.net/npm/echarts@5.6.1/dist/echarts.min.js',
+  open: false,
+  title: 'Atlas — Dependency Graph',
   report: 'markdown',
 })
 ```
+
+`generateAtlas()` takes a complete `AtlasConfig` — every field is required. Defaults (and `vl-tools.config.mjs` values) are applied only by the `vl_atlas` CLI, not by the function.
 
 ## Configuration
 
@@ -70,6 +77,7 @@ export default {
     include: [],
     exclude: [],
     outputPath: './atlas.html',
+    echartsCdn: 'https://cdn.jsdelivr.net/npm/echarts@5.6.1/dist/echarts.min.js',
     open: true,
     title: 'Atlas — Dependency Graph',
     report: 'markdown',
@@ -84,9 +92,12 @@ export default {
 | `include` | `[]` | Only include packages matching these patterns |
 | `exclude` | `[]` | Exclude packages matching these patterns |
 | `outputPath` | `'./atlas.html'` | Output HTML file path |
+| `echartsCdn` | jsDelivr `echarts@5.6.1` | URL of the ECharts script loaded by the HTML page (an SRI hash is added only for the default URL) |
 | `open` | `true` | Auto-open the HTML in browser |
 | `title` | `'Atlas — Dependency Graph'` | Page title |
-| `report` | `'markdown'` | Report format: `'markdown'`, `'json'`, or `false` |
+| `report` | `'markdown'` | Report format: `'markdown'`, `'json'`, `true` (both), or `false` |
+
+`include` / `exclude` match package **names**. A pattern containing `*` is a wildcard (`@scope/*`); a pattern without `*` is an exact-name match (`ui` does not match `@scope/ui`).
 
 ## Analysis
 

@@ -29,7 +29,15 @@ If Turbopack is detected (`TURBOPACK` is set by Next.js), the plugin prints a on
 
 ### Optional packages
 
-Install the packages for the features you use, in your own project (they are detected from your project, or from `overwriteImageLoaderPaths`):
+Install the packages for the features you use, in your own project. They are resolved from your project root, or from the directory given as `overwriteImageLoaderPaths` — a key of the **Next.js config** you pass to the second call, not a plugin option:
+
+```ts
+export default withOptimizedImages()({
+  // directory whose node_modules the optimizer packages are resolved from
+  overwriteImageLoaderPaths: '../../apps/web',
+})
+```
+
 
 | Feature | Packages |
 |---|---|
@@ -74,9 +82,11 @@ export default withOptimizedImages({
 |---|---|---|
 | `optimizeImages` | `true` | Enable image optimization in production |
 | `optimizeImagesInDev` | `false` | Enable image optimization in development |
-| `handleImages` | `['jpeg', 'png', 'svg', 'webp', 'gif']` | Image formats to process |
+| `handleImages` | `['jpeg', 'png', 'svg', 'webp', 'gif']` | Image formats to process. Also accepts `'jpg'` (same as `'jpeg'`) and `'ico'` (copied via file-loader, never optimized) |
 | `imagesFolder` | `'images'` | Output folder name |
 | `imagesName` | `'[name]-[hash].[ext]'` | Output filename pattern |
+| `imagesPublicPath` | `undefined` | Public URL path of emitted images; overrides the default `/_next/static/<imagesFolder>/` (and `assetPrefix`) |
+| `imagesOutputPath` | `undefined` | Output path of emitted images; overrides the default `static/<imagesFolder>/` |
 | `removeOriginalExtension` | `false` | Remove original extension when converting (e.g. `.jpg` before `.webp`) |
 | `inlineImageLimit` | `8192` | Inline images smaller than this (bytes) as data URIs |
 | `defaultImageLoader` | `'img-loader'` | Default image optimization loader |
@@ -94,6 +104,9 @@ Each optimizer can be configured with its own options object:
 | `svgo` | [svgo](https://github.com/svg/svgo) options |
 | `webp` | [webp-loader](https://github.com/nwtn/webp-loader) options |
 | `svgSpriteLoader` | [svg-sprite-loader](https://github.com/JetBrains/svg-sprite-loader) options |
+| `responsive` | [responsive-loader](https://github.com/dazuaz/responsive-loader) options (`?resize`, or when `defaultImageLoader: 'responsive-loader'`); `adapter` defaults to `sharp` when installed |
+| `lqip` | [lqip-loader](https://github.com/zouhir/lqip-loader) options (`?lqip`, `?lqip-colors`) |
+| `imageTrace` | [image-trace-loader](https://github.com/EmilTholin/image-trace-loader) options (`?trace`) |
 
 ## Resource queries
 
