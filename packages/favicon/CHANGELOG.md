@@ -1,5 +1,12 @@
 # Change Log
 
+## 2.9.0
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @vitus-labs/tools-core@2.9.0
+
 ## 2.8.0
 
 ### Patch Changes
