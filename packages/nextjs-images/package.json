@@ -46,7 +46,7 @@
     "@types/webpack": "^5.28.5",
     "@vitus-labs/tools-typescript": "workspace:*",
     "@vitus-labs/tools-vitest": "workspace:*",
-    "next": "^16.4.6",
+    "next": "^16.5.0",
     "typescript": "^7.0.2"
   }
 }
