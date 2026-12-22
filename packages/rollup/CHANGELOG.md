@@ -1,5 +1,16 @@
 # Change Log
 
+## 2.10.0
+
+### Minor Changes
+
+- [#259](https://github.com/vitus-labs/tools/pull/259) [`bfe33cb`](https://github.com/vitus-labs/tools/commit/bfe33cb0ebe21834c55f7532ba690746a811e771) Thanks [@vitbokisch](https://github.com/vitbokisch)! - Require Node 24 or newer. CI tests Node 24 and 26. On Node 22, stay on 2.9.
+
+### Patch Changes
+
+- Updated dependencies [[`bfe33cb`](https://github.com/vitus-labs/tools/commit/bfe33cb0ebe21834c55f7532ba690746a811e771)]:
+  - @vitus-labs/tools-core@2.10.0
+
 ## 2.9.2
 
 ### Patch Changes
