@@ -1,6 +1,10 @@
 import { posix } from 'node:path'
-import { expandExternal, filesize, swapGlobals } from '@vitus-labs/tools-core'
-import chalk from 'chalk'
+import {
+  expandExternal,
+  filesize,
+  style,
+  swapGlobals,
+} from '@vitus-labs/tools-core'
 import type { RolldownPlugin } from 'rolldown'
 import { dts } from 'rolldown-plugin-dts'
 import { visualizer } from 'rollup-plugin-visualizer'
@@ -65,7 +69,7 @@ const loadPlugins = ({ file }: { file: string }) => {
 
   if (CONFIG.filesize) {
     plugins.push(
-      filesize({ name: chalk.bold, value: chalk.dim }) as RolldownPlugin,
+      filesize({ name: style('bold'), value: style('dim') }) as RolldownPlugin,
     )
   }
 

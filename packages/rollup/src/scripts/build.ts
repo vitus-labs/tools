@@ -1,5 +1,5 @@
 import { rmSync } from 'node:fs'
-import chalk from 'chalk'
+import { style } from '@vitus-labs/tools-core'
 import { rollup } from 'rollup'
 import { CONFIG } from '../config/index.ts'
 import { createBuildPipeline, config as rollupConfig } from '../rollup/index.ts'
@@ -7,6 +7,13 @@ import { createBuildPipeline, config as rollupConfig } from '../rollup/index.ts'
 const { log } = console
 const allBuilds = createBuildPipeline()
 const allBuildsCount = allBuilds.length
+
+const step = style('bold', 'bgBlue', 'black')
+const errorBadge = style('bold', 'bgRed', 'white')
+const blue = style('blue')
+const gray = style('gray')
+const green = style('green')
+const red = style('red')
 
 const MODULE_TYPES: Record<string, string> = {
   cjs: 'CommonJS',
@@ -42,19 +49,19 @@ const createBuilds = async () => {
 
     p = p.then(() => {
       log(
-        chalk.green(`🚧  Creating a build ${i + 1}/${allBuildsCount}`),
-        chalk.gray(`(format: ${MODULE_TYPES[type]})`),
+        green(`🚧  Creating a build ${i + 1}/${allBuildsCount}`),
+        gray(`(format: ${MODULE_TYPES[type]})`),
       )
 
       return build({ inputOptions: input, outputOptions: output }).catch(
         (e) => {
           log(
-            `${chalk.bold.bgRed.white('⚠️ ERROR')} ${chalk.red(
+            `${errorBadge('⚠️ ERROR')} ${red(
               `Build ${i + 1}/${allBuildsCount} failed`,
             )}`,
           )
-          log(chalk.gray(`  Format: ${MODULE_TYPES[type]}`))
-          log(chalk.gray(`  File:   ${output.file}`))
+          log(gray(`  Format: ${MODULE_TYPES[type]}`))
+          log(gray(`  File:   ${output.file}`))
           log(e)
           throw e
         },
@@ -69,26 +76,20 @@ const runBuild = async () => {
   // --------------------------------------------------------
   // (1) delete build folder first
   // --------------------------------------------------------
-  log(
-    `${chalk.bold.bgBlue.black('[1/4]')} ${chalk.blue(
-      '✂️  Cleaning up old build folder...',
-    )}`,
-  )
+  log(`${step('[1/4]')} ${blue('✂️  Cleaning up old build folder...')}`)
 
   rmSync(`${process.cwd()}/${CONFIG.outputDir}`, {
     recursive: true,
     force: true,
   })
 
-  log(
-    `${chalk.bold.bgBlue.black('[2/4]')} ${chalk.blue('☑️  Old build removed')}`,
-  )
+  log(`${step('[2/4]')} ${blue('☑️  Old build removed')}`)
 
   // --------------------------------------------------------
   // (2) build
   // --------------------------------------------------------
   log(
-    `${chalk.bold.bgBlue.black('[3/4]')} ${chalk.blue(
+    `${step('[3/4]')} ${blue(
       `💪  Generating ${allBuildsCount} builds in total...`,
     )}`,
   )
@@ -98,7 +99,7 @@ const runBuild = async () => {
   await Promise.resolve()
     .then(() => createBuilds())
     .then(() => {
-      log(`${chalk.bold.bgBlue.black('[4/4]')} ${chalk.blue('🎉  Done!')}`)
+      log(`${step('[4/4]')} ${blue('🎉  Done!')}`)
     })
 }
 

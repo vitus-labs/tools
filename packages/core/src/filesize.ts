@@ -1,6 +1,6 @@
 import { gzipSync } from 'node:zlib'
 
-/** Wraps one piece of the report, e.g. `chalk.dim`. */
+/** Wraps one piece of the report, e.g. `style('dim')`. */
 type Formatter = (text: string) => string
 
 const identity: Formatter = (text) => text

@@ -270,6 +270,7 @@ const TS_CONFIG = loadFileToJSON(TYPESCRIPT_FILE_NAME)
 
 export type { FilesizeOptions } from './filesize.ts'
 export { filesize } from './filesize.ts'
+export { style } from './style.ts'
 export {
   defineConfig,
   expandExternal,

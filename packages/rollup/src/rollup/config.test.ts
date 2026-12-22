@@ -44,9 +44,7 @@ const {
 vi.mock('@rollup/plugin-node-resolve', () => ({
   nodeResolve: mockNodeResolve,
 }))
-vi.mock('rollup-plugin-api-extractor', () => ({
-  apiExtractor: mockApiExtractor,
-}))
+vi.mock('./apiExtractor.ts', () => ({ default: mockApiExtractor }))
 vi.mock('rollup-plugin-visualizer', () => ({ visualizer: mockVisualizer }))
 
 // CJS plugins are loaded via createRequire — dispatch on package name.
@@ -64,6 +62,7 @@ vi.mock('node:module', () => ({
 
 vi.mock('@vitus-labs/tools-core', () => ({
   filesize: mockFilesize,
+  style: () => (text: string) => text,
   swapGlobals: (globals: Record<string, string>) =>
     Object.fromEntries(Object.entries(globals).map(([k, v]) => [v, k])),
   expandExternal: (id: string | RegExp): string | RegExp => {
@@ -357,10 +356,9 @@ describe('rollupConfig', () => {
       typesFilePath: './lib/index.d.ts',
     })
 
-    expect(
-      mockApiExtractor.mock.calls[0][0].configuration.dtsRollup
-        .untrimmedFilePath,
-    ).toBe('<projectFolder>/lib/index.d.ts')
+    expect(mockApiExtractor.mock.calls[0][0].dtsRollup.untrimmedFilePath).toBe(
+      '<projectFolder>/lib/index.d.ts',
+    )
   })
 
   it('keeps visualizer output relative for bare file names', () => {

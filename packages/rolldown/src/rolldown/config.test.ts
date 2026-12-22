@@ -10,6 +10,7 @@ vi.mock('rollup-plugin-visualizer', () => ({
 
 vi.mock('@vitus-labs/tools-core', () => ({
   filesize: vi.fn(() => ({ name: 'mock-filesize' })),
+  style: () => (text: string) => text,
   swapGlobals: (globals: Record<string, string>) =>
     Object.fromEntries(Object.entries(globals).map(([k, v]) => [v, k])),
   expandExternal: (id: string | RegExp): string | RegExp => {

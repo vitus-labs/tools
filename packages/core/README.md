@@ -85,6 +85,10 @@ filesize({
 })
 ```
 
+### `style(...formats)`
+
+Returns a function that styles terminal text with `node:util` `styleText`, e.g. `style('bold', 'red')('Build failed')`. Text stays plain when stdout is not a terminal or `NO_COLOR` is set; `FORCE_COLOR`, or else `--color` / `--no-color` on the command line, overrides the detection.
+
 ## Note
 
 `PKG`, `VL_CONFIG`, and `TS_CONFIG` are computed at module load time using top-level `await`. Importing this package has side effects (reads `package.json`, `tsconfig.json`, and `vl-tools.config.mjs` from `cwd`).
