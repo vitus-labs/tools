@@ -19,8 +19,8 @@ const ownRequire = createRequire(import.meta.url)
  * user's project and configures it with the matching option of the
  * OptimizedImagesConfig (e.g. `mozjpeg`).
  *
- * imagemin plugins are ESM-only packages, so this relies on require(esm)
- * (Node >= 22.12). It has to be synchronous: Next.js does not await the
+ * imagemin plugins are ESM-only packages, so this relies on require(esm).
+ * It has to be synchronous: Next.js does not await the
  * `webpack` config function and img-loader accepts `plugins` as a function
  * that is evaluated synchronously inside the loader.
  */

@@ -17,9 +17,7 @@ const getColorFlag = (): boolean | undefined => {
  * Terminal styling for the build CLIs, e.g. `style('bold', 'red')('Failed')`.
  *
  * Text is styled only when stdout supports color: `NO_COLOR`, `FORCE_COLOR`
- * and piped output are handled by `styleText`. Its stream options are passed
- * explicitly, because older Node 22 releases do not check the stream by
- * default and would write escape codes into pipes.
+ * and piped output are handled by `styleText`, unless `--color` forces it.
  */
 const style =
   (...formats: Format[]) =>
@@ -27,10 +25,7 @@ const style =
     const flag = getColorFlag()
     if (flag === false) return text
 
-    return styleText(formats, text, {
-      stream: process.stdout,
-      validateStream: flag !== true,
-    })
+    return styleText(formats, text, { validateStream: flag !== true })
   }
 
 export { style }

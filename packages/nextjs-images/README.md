@@ -10,7 +10,7 @@ Supports WebP conversion, LQIP (Low Quality Image Placeholders), responsive imag
 bun add @vitus-labs/tools-nextjs-images
 ```
 
-**Peer dependency:** `next >= 14`, **Node:** `>= 22.12` (imagemin plugins are ESM-only and loaded synchronously via `require(esm)`)
+**Peer dependency:** `next >= 14`, **Node:** `>= 24` (imagemin plugins are ESM-only and loaded synchronously via `require(esm)`)
 
 ### Webpack only (Turbopack is not supported)
 

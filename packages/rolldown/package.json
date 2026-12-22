@@ -30,7 +30,7 @@
     "vl_rolldown_build-watch": "./lib/bin/run-watch.js"
   },
   "engines": {
-    "node": ">= 22"
+    "node": ">= 24"
   },
   "scripts": {
     "prepublish": "bun run build",

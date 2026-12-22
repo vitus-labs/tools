@@ -28,8 +28,7 @@ updates:
           - "@types/*"
     ignore:
       # Rollup 5 waits for rollup-plugin-visualizer (its peer range ends at
-      # Rollup 4) and needs Node 22.22, while tools-rollup supports >= 22.
-      # Remove this rule when both are solved.
+      # Rollup 4). Remove this rule when it supports Rollup 5.
       - dependency-name: "rollup"
         update-types: ["version-update:semver-major"]
 

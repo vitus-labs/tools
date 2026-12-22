@@ -22,7 +22,7 @@
     "vl_mcp": "./lib/bin/serve.js"
   },
   "engines": {
-    "node": ">= 22"
+    "node": ">= 24"
   },
   "publishConfig": {
     "access": "public"
