@@ -1,3 +1,19 @@
+<!-- LOGO:BEGIN -->
+<div align="center">
+  <a href="https://vitus-labs.com">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/vitus-labs/tools/main/.github/assets/vitus-labs-mark-dark.svg">
+      <img alt="vitus·labs" src="https://raw.githubusercontent.com/vitus-labs/tools/main/.github/assets/vitus-labs-mark-light.svg" height="64">
+    </picture>
+  </a>
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/vitus-labs/tools/main/.github/assets/mcp-dark.svg">
+    <img alt="@vitus-labs/tools-mcp" src="https://raw.githubusercontent.com/vitus-labs/tools/main/.github/assets/mcp-light.svg" height="64">
+  </picture>
+</div>
+<!-- LOGO:END -->
+
 # @vitus-labs/tools-mcp
 
 MCP (Model Context Protocol) server for AI assistants to scaffold, configure, and diagnose @vitus-labs/tools projects.

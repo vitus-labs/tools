@@ -1,3 +1,19 @@
+<!-- LOGO:BEGIN -->
+<div align="center">
+  <a href="https://vitus-labs.com">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/vitus-labs/tools/main/.github/assets/vitus-labs-mark-dark.svg">
+      <img alt="vitus·labs" src="https://raw.githubusercontent.com/vitus-labs/tools/main/.github/assets/vitus-labs-mark-light.svg" height="64">
+    </picture>
+  </a>
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/vitus-labs/tools/main/.github/assets/typescript-dark.svg">
+    <img alt="@vitus-labs/tools-typescript" src="https://raw.githubusercontent.com/vitus-labs/tools/main/.github/assets/typescript-light.svg" height="64">
+  </picture>
+</div>
+<!-- LOGO:END -->
+
 # @vitus-labs/tools-typescript
 
 Shared TypeScript configuration presets.

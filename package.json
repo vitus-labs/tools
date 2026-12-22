@@ -26,6 +26,7 @@
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
     "typecheck": "bun run --filter '*' typecheck",
+    "logos": "bun scripts/generate-logos.mjs",
     "format": "biome format --write .",
     "lint": "biome check ."
   },
