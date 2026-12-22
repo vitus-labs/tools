@@ -21,7 +21,7 @@
   },
   "types": "./lib/types/index.d.ts",
   "engines": {
-    "node": ">= 22"
+    "node": ">= 24"
   },
   "publishConfig": {
     "access": "public"

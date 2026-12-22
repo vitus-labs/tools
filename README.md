@@ -24,7 +24,7 @@ A monorepo of shared configs and build tools used across [Vitus Labs](https://gi
 
 ### Prerequisites
 
-- [Node.js](https://nodejs.org) >= 22
+- [Node.js](https://nodejs.org) >= 24
 - [Bun](https://bun.sh) (package manager)
 
 ### Installation

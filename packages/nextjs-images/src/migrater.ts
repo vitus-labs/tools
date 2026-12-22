@@ -1,13 +1,10 @@
 import { styleText } from 'node:util'
 
-/**
- * Style a piece of a console message, only when stdout supports color. The
- * stream options are explicit because Node 22.12 does not check it by default.
- */
+/** Style a piece of a console message, only when stdout supports color. */
 const style =
   (format: 'cyan' | 'gray' | 'red' | 'underline') =>
   (text: string): string =>
-    styleText(format, text, { stream: process.stdout, validateStream: true })
+    styleText(format, text)
 
 const cyan = style('cyan')
 const gray = style('gray')
