@@ -14,7 +14,7 @@ Create a `biome.json` in your project root:
 
 ```json
 {
-  "$schema": "https://biomejs.dev/schemas/2.6.9/schema.json",
+  "$schema": "https://biomejs.dev/schemas/2.6.11/schema.json",
   "extends": ["@vitus-labs/tools-lint/biome"]
 }
 ```

@@ -97,7 +97,7 @@ Shared Biome configuration. Ships @biomejs/biome as a dependency.
 ## Usage
 \`\`\`json
 {
-  "$schema": "https://biomejs.dev/schemas/2.6.9/schema.json",
+  "$schema": "https://biomejs.dev/schemas/2.6.11/schema.json",
   "extends": ["@vitus-labs/tools-lint/biome"]
 }
 \`\`\`
