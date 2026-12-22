@@ -40,7 +40,7 @@ describe('resolve', () => {
   })
 
   it('should resolve own loaders to absolute paths', () => {
-    for (const name of ['url-loader', 'img-loader', 'raw-loader']) {
+    for (const name of ['url-loader', 'img-loader']) {
       expect(path.isAbsolute(resolveOwnLoader(name))).toBe(true)
     }
   })

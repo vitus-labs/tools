@@ -1,11 +1,15 @@
 import { createRequire } from 'node:module'
 import { posix } from 'node:path'
 import { nodeResolve } from '@rollup/plugin-node-resolve'
-import { expandExternal, filesize, swapGlobals } from '@vitus-labs/tools-core'
-import chalk from 'chalk'
-import { apiExtractor } from 'rollup-plugin-api-extractor'
+import {
+  expandExternal,
+  filesize,
+  style,
+  swapGlobals,
+} from '@vitus-labs/tools-core'
 import { visualizer } from 'rollup-plugin-visualizer'
 import { CONFIG, PKG, PLATFORMS } from '../config/index.ts'
+import apiExtractor from './apiExtractor.ts'
 
 const require = createRequire(import.meta.url)
 
@@ -79,18 +83,15 @@ const loadPlugins = ({
     if (typesFilePath) {
       plugins.push(
         apiExtractor({
-          cleanUpRollup: true,
-          configuration: {
-            mainEntryPointFilePath: `<projectFolder>/${CONFIG.typesDir}/index.d.ts`,
-            projectFolder: process.cwd(),
-            compiler: {
-              tsconfigFilePath: '<projectFolder>/tsconfig.json',
-              skipLibCheck: true,
-            },
-            dtsRollup: {
-              enabled: true,
-              untrimmedFilePath: `<projectFolder>/${typesFilePath.replace(/^\.?\//, '')}`,
-            },
+          mainEntryPointFilePath: `<projectFolder>/${CONFIG.typesDir}/index.d.ts`,
+          projectFolder: process.cwd(),
+          compiler: {
+            tsconfigFilePath: '<projectFolder>/tsconfig.json',
+            skipLibCheck: true,
+          },
+          dtsRollup: {
+            enabled: true,
+            untrimmedFilePath: `<projectFolder>/${typesFilePath.replace(/^\.?\//, '')}`,
           },
         }),
       )
@@ -142,7 +143,7 @@ const loadPlugins = ({
   }
 
   if (CONFIG.filesize) {
-    plugins.push(filesize({ name: chalk.bold, value: chalk.dim }))
+    plugins.push(filesize({ name: style('bold'), value: style('dim') }))
   }
 
   return plugins

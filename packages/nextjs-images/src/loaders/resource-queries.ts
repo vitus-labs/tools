@@ -16,11 +16,11 @@ import { getUrlLoaderOptions } from './url-loader.ts'
 const LQIP_EXPORT_LOADER = fileURLToPath(
   import.meta.resolve('./lqip-export-loader.js'),
 )
+const RAW_LOADER = fileURLToPath(import.meta.resolve('./raw-loader.js'))
 
 // Own dependencies are resolved to absolute paths: webpack would otherwise
 // look them up from the user's project, which fails with isolated installs.
 const URL_LOADER = resolveOwnLoader('url-loader')
-const RAW_LOADER = resolveOwnLoader('raw-loader')
 
 /**
  * Configure the common resource queries.

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import chalk from 'chalk'
+import { style } from '@vitus-labs/tools-core'
 import { watch } from 'rolldown'
 import { PKG } from '../config/index.ts'
 import {
@@ -10,9 +10,12 @@ import {
 const { log } = console
 const allBuilds = createBuildPipeline()
 
-const label = (text: string) => chalk.bold.bgCyan.black(` ${text} `)
-const dim = chalk.dim
-const bold = chalk.bold
+const badge = style('bold', 'bgCyan', 'black')
+const label = (text: string) => badge(` ${text} `)
+const dim = style('dim')
+const bold = style('bold')
+const green = style('green')
+const red = style('red')
 
 const watchConfigs = allBuilds.map((item: Record<string, any>) => {
   const { output, ...input } = rolldownConfig(item)
@@ -31,15 +34,15 @@ watcher.on('event', (event) => {
       break
     case 'BUNDLE_END':
       log(
-        `  ${chalk.green('+')} ${dim(event.output.join(', '))} ${dim(`(${event.duration}ms)`)}`,
+        `  ${green('+')} ${dim(event.output.join(', '))} ${dim(`(${event.duration}ms)`)}`,
       )
       event.result.close()
       break
     case 'END':
-      log(`${chalk.green('Ready')} ${dim('- waiting for changes...')}\n`)
+      log(`${green('Ready')} ${dim('- waiting for changes...')}\n`)
       break
     case 'ERROR':
-      log(`\n${chalk.red('Error')} ${event.error.message || event.error}\n`)
+      log(`\n${red('Error')} ${event.error.message || event.error}\n`)
       if ('frame' in event.error && event.error.frame) {
         log(dim(String(event.error.frame)))
       }

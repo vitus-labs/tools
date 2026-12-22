@@ -10,7 +10,7 @@ import {
   writeFileSync,
 } from 'node:fs'
 import { join } from 'node:path'
-import chalk from 'chalk'
+import { style } from '@vitus-labs/tools-core'
 import { rolldown } from 'rolldown'
 import { CONFIG, PKG } from '../config/index.ts'
 import {
@@ -30,9 +30,13 @@ const FORMAT_LABEL: Record<string, string> = {
   iife: 'IIFE',
 }
 
-const label = (text: string) => chalk.bold.bgCyan.black(` ${text} `)
-const dim = chalk.dim
-const bold = chalk.bold
+const badge = style('bold', 'bgCyan', 'black')
+const label = (text: string) => badge(` ${text} `)
+const dim = style('dim')
+const bold = style('bold')
+const green = style('green')
+const gray = style('gray')
+const failure = style('bold', 'red')
 
 async function build({
   inputOptions,
@@ -139,15 +143,15 @@ const buildGroup = async (group: Record<string, any>[]) => {
   try {
     await build({ inputOptions, outputOptions })
   } catch (e) {
-    log(`\n${chalk.bold.red('Build failed')}`)
-    log(chalk.gray(`  Format:  ${format}`))
-    log(chalk.gray(`  Entries: ${Object.keys(inputMap).join(', ')}`))
+    log(`\n${failure('Build failed')}`)
+    log(gray(`  Format:  ${format}`))
+    log(gray(`  Entries: ${Object.keys(inputMap).join(', ')}`))
     log(e)
     throw e
   }
   const duration = Math.round(performance.now() - start)
   log(
-    `  ${chalk.green('+')} ${bold(format)} ${dim('->')} ${dim(`${dir}/{${Object.keys(inputMap).join(',')}}${ext}`)} ${dim(`(${duration}ms, shared chunks)`)}`,
+    `  ${green('+')} ${bold(format)} ${dim('->')} ${dim(`${dir}/{${Object.keys(inputMap).join(',')}}${ext}`)} ${dim(`(${duration}ms, shared chunks)`)}`,
   )
 }
 
@@ -158,15 +162,15 @@ const buildSingle = async (item: Record<string, any>) => {
   try {
     await build({ inputOptions, outputOptions: output })
   } catch (e) {
-    log(`\n${chalk.bold.red('Build failed')}`)
-    log(chalk.gray(`  Format: ${format}`))
-    log(chalk.gray(`  File:   ${output.dir}/${output.entryFileNames}`))
+    log(`\n${failure('Build failed')}`)
+    log(gray(`  Format: ${format}`))
+    log(gray(`  File:   ${output.dir}/${output.entryFileNames}`))
     log(e)
     throw e
   }
   const duration = Math.round(performance.now() - start)
   log(
-    `  ${chalk.green('+')} ${bold(format)} ${dim('->')} ${dim(`${output.dir}/${output.entryFileNames}`)} ${dim(`(${duration}ms)`)}`,
+    `  ${green('+')} ${bold(format)} ${dim('->')} ${dim(`${output.dir}/${output.entryFileNames}`)} ${dim(`(${duration}ms)`)}`,
   )
 }
 
@@ -187,7 +191,7 @@ const copyStaticFiles = () => {
     to: string
   }[]) {
     cpSync(from, to, { recursive: true })
-    log(`  ${chalk.green('+')} ${dim(from)} ${dim('->')} ${dim(to)}`)
+    log(`  ${green('+')} ${dim(from)} ${dim('->')} ${dim(to)}`)
   }
 }
 
@@ -457,7 +461,7 @@ const generateDeclarations = async () => {
     await buildDtsIsolated(dtsFile)
     const tscDuration = Math.round(performance.now() - tscStart)
     log(
-      `  ${chalk.green('+')} ${bold('DTS')} ${dim('->')} ${dim(dtsFile.file)} ${dim(`(${tscDuration}ms)`)}`,
+      `  ${green('+')} ${bold('DTS')} ${dim('->')} ${dim(dtsFile.file)} ${dim(`(${tscDuration}ms)`)}`,
     )
   }
 
@@ -469,7 +473,7 @@ const generateDeclarations = async () => {
       ...new Set(group.map((g) => g.output.entryFileNames as string)),
     ].join(', ')
     log(
-      `  ${chalk.green('+')} ${bold('DTS')} ${dim('->')} ${dim(
+      `  ${green('+')} ${bold('DTS')} ${dim('->')} ${dim(
         `${group[0]?.output.dir}/{${names}}`,
       )} ${dim(`(${tscDuration}ms, single-pass)`)}`,
     )
@@ -498,7 +502,7 @@ const runBuild = async () => {
   await generateDeclarations()
 
   const total = Math.round(performance.now() - start)
-  log(`\n${chalk.green('Done')} ${dim(`in ${total}ms`)}\n`)
+  log(`\n${green('Done')} ${dim(`in ${total}ms`)}\n`)
 }
 
 export { runBuild }

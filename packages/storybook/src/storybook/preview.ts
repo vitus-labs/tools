@@ -1,4 +1,4 @@
-import type { Preview } from '@storybook/react'
+import type { Preview } from '@storybook/react-vite'
 
 declare const __VITUS_LABS_STORIES__: {
   globals: Record<string, any>
