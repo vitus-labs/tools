@@ -1,3 +1,12 @@
+<!-- LOGO:BEGIN -->
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./.github/assets/vitus-labs-lockup-dark.svg">
+    <img alt="vitus·labs" src="./.github/assets/vitus-labs-lockup-light.svg" height="80">
+  </picture>
+</div>
+<!-- LOGO:END -->
+
 # @vitus-labs/tools
 
 Pre-configured tooling for JavaScript and TypeScript library development.
@@ -18,6 +27,7 @@ A monorepo of shared configs and build tools used across [Vitus Labs](https://gi
 | [`@vitus-labs/tools-nextjs`](packages/nextjs) | Opinionated [Next.js](https://nextjs.org) config wrapper with security headers and sensible defaults |
 | [`@vitus-labs/tools-nextjs-images`](packages/nextjs-images) | Image optimization loaders for Next.js with webpack (webp, lqip, responsive, svg sprites) |
 | [`@vitus-labs/tools-atlas`](packages/atlas) | Dependency graph visualizer and monorepo health analyzer with ECharts and AI-readable reports |
+| [`@vitus-labs/tools-mcp`](packages/mcp) | MCP server that lets AI assistants scaffold, configure and check projects that use these tools |
 | [`@vitus-labs/tools-favicon`](packages/favicon) | CLI tool for generating favicons from a source image |
 
 ## Getting Started
