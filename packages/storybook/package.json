@@ -84,7 +84,7 @@
     "storybook": "^10.6.11",
     "storybook-addon-pseudo-states": "^10.6.11",
     "tinyglobby": "^0.2.17",
-    "vite": "^8.4.5",
+    "vite": "^8.4.6",
     "vite-tsconfig-paths": "^6.1.1"
   },
   "devDependencies": {
